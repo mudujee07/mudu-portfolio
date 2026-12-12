@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean student study planner to organize tasks and track progress.">
+  <title>FocusFlow — Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span> FocusFlow</a>
+    <span class="tagline">Make every study session count.</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1>Study smarter.<br><span>Feel in control.</span></h1>
+        <p class="intro">Plan your day, finish your tasks, and keep moving forward.</p>
+      </div>
+      <div class="date-card">
+        <span class="date-label">TODAY</span>
+        <strong id="todayDate">—</strong>
+        <span id="todayDay">—</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span>Total tasks</span><strong id="totalCount">0</strong><small>In your list</small></article>
+      <article class="stat-card"><span>Completed</span><strong id="doneCount">0</strong><small>Tasks finished</small></article>
+      <article class="stat-card"><span>Progress</span><strong id="progressPercent">0%</strong><small>Daily achievement</small></article>
+    </section>
+
+    <section class="workspace">
+      <div class="panel task-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">STAY ORGANIZED</p><h2>My study tasks</h2></div>
+          <span class="live-dot">● Your plan</span>
+        </div>
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" maxlength="80" placeholder="What do you need to study?" required>
+          <select id="subjectInput" aria-label="Subject">
+            <option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>English</option><option>Other</option>
+          </select>
+          <button type="submit">Add task <span>＋</span></button>
+        </form>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="active">Pending</button>
+          <button class="filter" data-filter="done">Completed</button>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        <p id="emptyState" class="empty-state">No tasks here yet. Add your first study task above.</p>
+      </div>
+
+      <aside class="panel side-panel">
+        <p class="eyebrow">A LITTLE MOTIVATION</p>
+        <h2>Small steps<br>make big results.</h2>
+        <p class="quote">“Great things are done by a series of small things brought together.”</p>
+        <div class="progress-wrap">
+          <div class="progress-heading"><span>Daily progress</span><strong id="progressLabel">0%</strong></div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+        <div class="tip"><span>✦ Study tip</span><p>Try focusing for 25 minutes, then take a short break. Keep your phone away during the session.</p></div>
+        <button id="clearDone" class="clear-btn" type="button">Clear completed tasks</button>
+      </aside>
+    </section>
+    <footer>Built with focus by <strong>Mudassir</strong> · FocusFlow © <span id="year"></span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
